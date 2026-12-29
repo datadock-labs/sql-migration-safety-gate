@@ -1,0 +1,65 @@
+name: "SQL & DB Migration Safety Gate"
+description: "Multi-engine Flyway/Liquibase/Prisma/Alembic/EF Core destructive DDL & lock gate. Zero deps, zero egress, SARIF 2.1.0."
+author: "DataDock Labs"
+
+branding:
+  icon: database
+  color: blue
+
+inputs:
+  path:
+    description: "Directory or file to scan relative to workspace root (or absolute path)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Failure threshold: 'error', 'warning', 'critical', 'high', 'medium', or 'none'."
+    required: false
+    default: "error"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')."
+    required: false
+    default: "false"
+  dialect:
+    description: "SQL dialect override: 'auto', 'postgres', 'mysql', or 'tsql'."
+    required: false
+    default: "auto"
+  config:
+    description: "Optional path to a .datadock-policy.json configuration file."
+    required: false
+    default: ""
+  disable-rules:
+    description: "Comma-separated list of rule IDs to disable (e.g. 'SQL-009,SQL-014')."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (e.g. 'sql-gate.sarif')."
+    required: false
+    default: ""
+  csv-file:
+    description: "Optional output path for RFC 4180 formula-safe CSV findings report."
+    required: false
+    default: ""
+  json-file:
+    description: "Optional output path for SHA-256 integrity JSON findings report."
+    required: false
+    default: ""
+  write-summary:
+    description: "Write a Markdown summary table and SHA-256 digest to GITHUB_STEP_SUMMARY ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate result status: 'pass' or 'fail'."
+  errors:
+    description: "Total count of error-level findings."
+  warnings:
+    description: "Total count of warning-level findings."
+  total:
+    description: "Total count of all findings."
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file, if written."
+
+runs:
+  using: "node24"
+  main: "bin/action-entry.mjs"

@@ -1,0 +1,53 @@
+{
+  "name": "@datadock-labs/sql-migration-safety-gate",
+  "version": "1.0.0",
+  "description": "Deterministic multi-engine SQL & DB migration safety gate (Flyway, Liquibase XML/YAML, EF Core, Alembic, Prisma, Drizzle, PostgreSQL, MySQL, T-SQL). Zero dependencies, zero API keys, zero egress.",
+  "type": "module",
+  "license": "MIT",
+  "author": "DataDock Labs",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "sql-migration-gate": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "sql",
+    "database",
+    "migration",
+    "flyway",
+    "liquibase",
+    "prisma",
+    "drizzle",
+    "alembic",
+    "ef-core",
+    "postgresql",
+    "mysql",
+    "tsql",
+    "sql-server",
+    "ddl",
+    "sarif",
+    "github-action",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/datadock-labs/sql-migration-safety-gate.git"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
